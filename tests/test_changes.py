@@ -71,11 +71,19 @@ def test_new_grades() -> None:
     first = {**course, "grades": [{"name": "1. KA", "date": "12.09.2026", "mark": "2"}]}
     second = {
         **course,
-        "grades": first["grades"] + [{"name": "2. KA", "date": "3.12.", "mark": "1"}],
+        "grades": first["grades"]
+        + [{"name": "2. KA", "date": "3.12.", "fullDate": "2026-12-03", "mark": "1"}],
     }
     items = new_items({"grades": _env([first])}, {"grades": _env([second])})
     assert items == [
-        {"kind": "grade", "course": "Mathematik 08b", "name": "2. KA", "date": "3.12.", "mark": "1"}
+        {
+            "kind": "grade",
+            "course": "Mathematik 08b",
+            "name": "2. KA",
+            "date": "3.12.",
+            "full_date": "2026-12-03",
+            "mark": "1",
+        }
     ]
 
 

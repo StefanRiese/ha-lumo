@@ -276,7 +276,13 @@ SENSORS: tuple[LumoSensorDescription, ...] = (
                 {
                     "course": (c.get("course") or {}).get("name"),
                     "grades": [
-                        {"name": g.get("name"), "date": g.get("date"), "mark": g.get("mark")}
+                        {
+                            "name": g.get("name"),
+                            "date": g.get("date"),
+                            # YYYY-MM-DD, year added by Lumo 0.30+ (None before)
+                            "full_date": g.get("fullDate"),
+                            "mark": g.get("mark"),
+                        }
                         for g in c["grades"]
                     ],
                 }

@@ -115,7 +115,13 @@ def populated(fake: tuple[FakeLumo, str]) -> FakeLumo:
         {
             "course": {"id": "104", "name": "Mathematik 08b", "teachers": []},
             "grades": [
-                {"name": "1. Klassenarbeit", "date": "12.09.2026", "mark": "2", "comment": None}
+                {
+                    "name": "1. Klassenarbeit",
+                    "date": "Sa, 12.09.",
+                    "fullDate": "2026-09-12",
+                    "mark": "2",
+                    "comment": None,
+                }
             ],
             "exams": [],
         },
@@ -316,7 +322,14 @@ async def test_grades_sensor_with_option(hass: HomeAssistant, populated: FakeLum
     assert state.attributes["courses"] == [
         {
             "course": "Mathematik 08b",
-            "grades": [{"name": "1. Klassenarbeit", "date": "12.09.2026", "mark": "2"}],
+            "grades": [
+                {
+                    "name": "1. Klassenarbeit",
+                    "date": "Sa, 12.09.",
+                    "full_date": "2026-09-12",
+                    "mark": "2",
+                }
+            ],
         }
     ]
 

@@ -4,6 +4,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [S
 
 ## [Unreleased]
 
+## [0.5.7] - 2026-12-09
+
+### Added
+- Grades carry their full date: `full_date` (`YYYY-MM-DD`) in the grades sensor's `courses` and
+  in the `lumo_new_item` event of a new grade. Lumo 0.30 and later adds the year that some
+  schools leave out („So, 15.11.“); with older servers it is `null`.
+
 ## [0.5.6] - 2026-12-09
 
 ### Added

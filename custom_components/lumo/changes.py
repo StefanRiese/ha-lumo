@@ -90,6 +90,7 @@ def new_items(previous: LumoData, current: LumoData) -> list[dict[str, Any]]:
                             "course": (course.get("course") or {}).get("name"),
                             "name": grade.get("name"),
                             "date": grade.get("date"),
+                            "full_date": grade.get("fullDate"),
                             "mark": grade.get("mark"),
                         }
                     )

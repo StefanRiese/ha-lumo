@@ -89,7 +89,7 @@ portal account does not have (the server reports them as disabled) get no entiti
 | School exams (`calendar_exams`) | next or current exam, always only exams | – |
 | School tests (`calendar_arbeiten`) | next or current entry of the category „Arbeiten“ only | – |
 | Meal balance, Meal today, Next meal (`sensor`) | balance in EUR / ordered dish today / next ordered dish from today on | `line`, `allergens`, `price`; Next meal also `date`, `quantity`, `deadline_passed` and `next_orders` (all ordered meals) – only if Caseda is set up for the child |
-| Grades (`sensor`) | number of grades | `courses` – only with the option *Load grades* |
+| Grades (`sensor`) | number of grades | `courses` (per grade `name`, `date` as the portal shows it, `full_date` as `YYYY-MM-DD` – Lumo 0.30 and later – and `mark`) – only with the option *Load grades* |
 | Refresh now (`button`) | – | Starts a sync of the child's data on the server |
 | Schulportal / Caseda / WebUntis connection (`binary_sensor`, diagnostic) | on if the server reaches the service | `state`, `detail`, `last_success`, `failures` |
 
@@ -121,7 +121,7 @@ Fired on the event bus when the server's data brings something new:
 |---|---|---|
 | `substitution` | a new or changed entry in the plan (another room counts as new) | `date`, `period`, `type`, `subject`, `teacher`, `substitute`, `room`, `className`, `note`, … (only non-empty) |
 | `homework` | new **open** homework | `course`, `date`, `topic`, `description` |
-| `grade` | a new grade, only with *Load grades* | `course`, `name`, `date`, `mark` |
+| `grade` | a new grade, only with *Load grades* | `course`, `name`, `date`, `full_date` (Lumo 0.30 and later), `mark` |
 
 Nothing is fired for what was already there at startup or reload. At most 25 events per update.
 
