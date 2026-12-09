@@ -80,8 +80,8 @@ portal account does not have (the server reports them as disabled) get no entiti
 | Substitutions today / tomorrow (`sensor`) | number of entries | `published` (the portal has published that day), `entries`, `notices`, `date` |
 | Cancellation today / tomorrow (`binary_sensor`) | on if a lesson is cancelled („Entfall“, „Fällt aus“) | `cancelled` (the entries) |
 | Substitutions changed (`binary_sensor`) | on for an hour after new or changed substitution entries arrived (only changes seen while Home Assistant runs) | `changed_at`, `changes` |
-| Open homework (`sensor`) | number of open tasks | `homework`: course, date, topic, description |
-| Homework (`todo`) | open items | description; ticking needs the option above |
+| Open homework (`sensor`) | number of open tasks of the last 14 days | `homework`: course, date, topic, description |
+| Homework (`todo`) | the homework of the last 14 days, open items first | description; ticking needs the option above |
 | Next lesson (`sensor`, timestamp) | start of the next lesson | `subject`, `room`, `teacher`, `end` |
 | First lesson tomorrow (`sensor`, timestamp) | start of the first lesson tomorrow, none on a free day | `subject`, `room`, `teacher`, `end` |
 | School calendar (`calendar`) | next or current event (after the calendar option) | – |

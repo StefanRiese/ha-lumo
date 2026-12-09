@@ -57,6 +57,11 @@ ENDPOINTS: Final = {
     "meals": "meals",
     "grades": "grades",
 }
+# Homework comes from `homework?alle=1` (all lessons), not from the portal's overview: the
+# overview only has the latest lesson per course, so a later lesson of the same course without
+# homework hid open homework. Only homework of the last HOMEWORK_DAYS days is kept.
+HOMEWORK_PARAMS: Final = {"alle": "1"}
+HOMEWORK_DAYS: Final = 14
 # Portal area (AccountInfo.features) needed for a data key; keys without an entry are
 # always available (meals: depends on the Caseda setup and answers 404 meals_disabled).
 FEATURE_OF: Final = {

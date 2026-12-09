@@ -43,7 +43,7 @@ async def async_setup_entry(
 
 
 class LumoHomeworkList(LumoEntity, TodoListEntity):
-    """The homework of the portal's overview (the latest lesson per course)."""
+    """The homework of all lessons of the last two weeks (open and done)."""
 
     def __init__(self, coordinator: LumoCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator, entry, "homework", "homework")

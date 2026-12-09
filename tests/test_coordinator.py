@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import AsyncIterator, Awaitable, Callable
+from datetime import date, timedelta
 
 import pytest
 from homeassistant.core import HomeAssistant
@@ -12,8 +13,9 @@ from homeassistant.helpers.update_coordinator import UpdateFailed
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.lumo import coordinator as coordinator_module
-from custom_components.lumo.api import LumoClient
-from custom_components.lumo.coordinator import LumoCoordinator, data_key_for
+from custom_components.lumo.api import Envelope, LumoClient
+from custom_components.lumo.const import HOMEWORK_DAYS
+from custom_components.lumo.coordinator import LumoCoordinator, data_key_for, recent_homework
 
 from .fake_server import FakeLumo
 
@@ -64,9 +66,39 @@ def test_data_key_for() -> None:
     assert data_key_for("substitutions") == "substitutions"
     assert data_key_for("calendar:2026-11-10:2027-01-09") == "calendar"
     assert data_key_for("homework") == "homework"
-    assert data_key_for("homework:all") is None
+    assert data_key_for("homework:all") == "homework"
     assert data_key_for("course:104") is None
     assert data_key_for("untis") is None
+
+
+def test_recent_homework_drops_old_homework() -> None:
+    today = date(2026, 12, 9)
+    oldest = (today - timedelta(days=HOMEWORK_DAYS)).isoformat()
+    too_old = (today - timedelta(days=HOMEWORK_DAYS + 1)).isoformat()
+    envelope = Envelope(
+        data=[
+            {"entryId": "1", "date": "2026-12-08", "done": False},
+            {"entryId": "2", "date": oldest, "done": True},
+            {"entryId": "3", "date": too_old, "done": False},
+            {"entryId": "4", "date": None, "done": False},
+        ],
+        key="homework:all",
+        fetched_at=None,
+        cached=True,
+        stale=False,
+        refreshing=False,
+        extra={},
+    )
+    kept = recent_homework(envelope, today)
+    assert [h["entryId"] for h in kept.data] == ["1", "2", "4"]
+    assert kept.key == "homework:all"
+
+
+async def test_homework_comes_from_all_lessons(fake: tuple[FakeLumo, str], make: Make) -> None:
+    """Not the portal's overview: a later lesson without homework hid open homework there."""
+    server, _ = fake
+    await make()
+    assert server.homework_queries == [{"alle": "1"}]
 
 
 async def test_grades_are_not_fetched_by_default(fake: tuple[FakeLumo, str], make: Make) -> None:

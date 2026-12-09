@@ -104,6 +104,7 @@ class FakeLumo:
             "url": "https://github.com/StefanRiese/lumo/releases/tag/v0.26.0",
         }
         self.calendar_queries: list[dict[str, str]] = []
+        self.homework_queries: list[dict[str, str]] = []
         self.requests: list[tuple[str, str]] = []  # (method, path) of the data requests
         self.logins = 0
         self.events: asyncio.Queue[str | None] = asyncio.Queue()
@@ -191,6 +192,8 @@ class FakeLumo:
         self.requests.append((request.method, path))
         if path == "calendar" and request.query:
             self.calendar_queries.append(dict(request.query))
+        if path == "homework":
+            self.homework_queries.append(dict(request.query))
         if path not in self.data:
             return self._error(404, "feature_disabled")
         return web.json_response(

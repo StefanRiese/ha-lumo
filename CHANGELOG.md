@@ -4,6 +4,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [S
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-09
+
+### Fixed
+- Open homework disappeared from the sensor and the to-do list when the same course had a later
+  lesson without homework (for example a double lesson with homework and a third lesson on the
+  same day). The integration read the portal's overview, which only has the latest lesson per
+  course. It now reads the homework of all lessons (`homework?alle=1`) and keeps that of the last
+  14 days.
+
 ## [0.5.4] - 2026-11-27
 
 ### Added

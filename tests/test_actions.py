@@ -20,14 +20,14 @@ from custom_components.lumo.const import (
 )
 
 from .fake_server import FakeLumo
-from .test_entities import setup  # noqa: F401  (fixture)
+from .test_entities import _iso, setup  # noqa: F401  (fixture)
 
 HOMEWORK = [
     {
         "courseId": "104",
         "courseName": "Mathematik 08b",
         "entryId": "1",
-        "date": "2026-11-09",
+        "date": _iso(-2),
         "topic": "Brüche",
         "description": "S. 45<br>Nr. 3",
         "done": False,
@@ -36,7 +36,7 @@ HOMEWORK = [
         "courseId": "105",
         "courseName": "Deutsch 08b",
         "entryId": "2",
-        "date": "2026-11-10",
+        "date": _iso(-1),
         "topic": "Gedicht",
         "description": None,
         "done": True,
@@ -169,7 +169,7 @@ async def test_new_items_fire_events(
     server.data["homework"] = HOMEWORK
     server.data["substitutions"] = [
         {
-            "date": "2026-11-10",
+            "date": _iso(-1),
             "entries": [{"period": "1", "type": "Entfall", "subject": "M", "className": "08b"}],
             "notices": [],
         }
@@ -245,7 +245,7 @@ async def test_event_burst_is_capped(
     events = async_capture_events(hass, EVENT_NEW_ITEM)
     server.data["substitutions"] = [
         {
-            "date": "2026-11-10",
+            "date": _iso(-1),
             "entries": [{"period": str(n), "type": "Vertretung"} for n in range(60)],
             "notices": [],
         }

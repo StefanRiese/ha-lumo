@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import dataclasses
 import logging
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
@@ -31,6 +32,8 @@ from .const import (
     EVENT_NEW_ITEM,
     FALLBACK_INTERVAL,
     FEATURE_OF,
+    HOMEWORK_DAYS,
+    HOMEWORK_PARAMS,
     MAX_EVENTS_PER_UPDATE,
     RECONNECT_DELAY,
     STATUS_INTERVAL,
@@ -49,8 +52,19 @@ def data_key_for(cache_key: str) -> str | None:
         return cache_key
     if cache_key.startswith("calendar:"):
         return "calendar"
-    # course:<id>, homework:all, untis, …: not used by the integration
+    if cache_key == "homework:all":
+        return "homework"
+    # course:<id>, untis, …: not used by the integration
     return None
+
+
+def recent_homework(envelope: Envelope, today: date) -> Envelope:
+    """Keeps the homework of the last HOMEWORK_DAYS days (items without a date stay)."""
+    if not isinstance(envelope.data, list):
+        return envelope
+    since = (today - timedelta(days=HOMEWORK_DAYS)).isoformat()
+    items = [h for h in envelope.data if not h.get("date") or str(h["date"]) >= since]
+    return dataclasses.replace(envelope, data=items)
 
 
 class LumoCoordinator(DataUpdateCoordinator[LumoData]):
@@ -115,6 +129,11 @@ class LumoCoordinator(DataUpdateCoordinator[LumoData]):
 
     async def _fetch(self, key: str) -> Envelope | None:
         try:
+            if key == "homework":
+                envelope = await self.client.get(
+                    self.account_id, ENDPOINTS[key], params=HOMEWORK_PARAMS
+                )
+                return recent_homework(envelope, dt_util.now().date())
             return await self.client.get(self.account_id, ENDPOINTS[key])
         except LumoNotFoundError:
             # feature_disabled / meals_disabled: the area does not exist for this child
