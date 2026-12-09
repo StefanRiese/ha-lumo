@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [S
 
 ## [Unreleased]
 
+## [0.5.6] - 2026-12-09
+
+### Added
+- Timetable sensor: the number of lessons today, with the regular timetable of the week
+  (periods with times and all lessons) in its attributes, for dashboards that draw a week grid.
+
 ## [0.5.5] - 2026-12-09
 
 ### Fixed

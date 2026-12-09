@@ -1,4 +1,4 @@
-"""Sensors: substitutions, homework, lessons, school meals and (opt-in) grades."""
+"""Sensors: substitutions, homework, lessons, timetable, school meals and (opt-in) grades."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from homeassistant.util import dt as dt_util
 from . import LumoConfigEntry
 from .coordinator import LumoCoordinator
 from .entity import LumoEntity, add_when_available
-from .timetable import LessonInstance, first_lesson_on, next_lesson
+from .timetable import LessonInstance, first_lesson_on, lessons_on, next_lesson
 from .util import day_entry, html_to_text
 
 PARALLEL_UPDATES = 0
@@ -91,6 +91,35 @@ def _next_lesson(data: Data, now: datetime) -> LessonInstance | None:
 
 def _first_tomorrow(data: Data, now: datetime) -> LessonInstance | None:
     return first_lesson_on(data["timetable"].data, now.date() + timedelta(days=1), now)
+
+
+def _timetable_attrs(data: Data, now: datetime) -> dict[str, Any]:
+    """The regular timetable of the week (lessons with `weekday` 1-7 and `week` A/B or None)."""
+    timetable = data["timetable"].data or {}
+    return {
+        "current_week": timetable.get("currentWeek"),
+        "slots": [
+            {"period": s.get("period"), "start": s.get("start"), "end": s.get("end")}
+            for s in timetable.get("slots", [])
+        ],
+        "lessons": [
+            {
+                key: lesson.get(key)
+                for key in (
+                    "weekday",
+                    "period",
+                    "duration",
+                    "start",
+                    "end",
+                    "subject",
+                    "room",
+                    "teacher",
+                    "week",
+                )
+            }
+            for lesson in timetable.get("lessons", [])
+        ],
+    }
 
 
 def _todays_meal(data: Data, now: datetime) -> dict[str, Any] | None:
@@ -183,6 +212,14 @@ SENSORS: tuple[LumoSensorDescription, ...] = (
         device_class=SensorDeviceClass.TIMESTAMP,
         value_fn=lambda d, now: lesson.start if (lesson := _first_tomorrow(d, now)) else None,
         attrs_fn=lambda d, now: _lesson_attrs(_first_tomorrow(d, now)),
+        time_based=True,
+    ),
+    LumoSensorDescription(
+        key="timetable",
+        data_key="timetable",
+        translation_key="timetable",
+        value_fn=lambda d, now: len(lessons_on(d["timetable"].data, now.date(), now.date(), now)),
+        attrs_fn=_timetable_attrs,
         time_based=True,
     ),
     LumoSensorDescription(

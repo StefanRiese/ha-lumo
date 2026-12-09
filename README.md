@@ -84,6 +84,7 @@ portal account does not have (the server reports them as disabled) get no entiti
 | Homework (`todo`) | the homework of the last 14 days, open items first | description; ticking needs the option above |
 | Next lesson (`sensor`, timestamp) | start of the next lesson | `subject`, `room`, `teacher`, `end` |
 | First lesson tomorrow (`sensor`, timestamp) | start of the first lesson tomorrow, none on a free day | `subject`, `room`, `teacher`, `end` |
+| Timetable (`sensor`) | number of lessons today | `current_week` (A/B or none), `slots` (periods with times), `lessons` (the week: `weekday` 1–7, `period`, `duration`, `start`, `end`, `subject`, `room`, `teacher`, `week`) |
 | School calendar (`calendar`) | next or current event (after the calendar option) | – |
 | School exams (`calendar_exams`) | next or current exam, always only exams | – |
 | School tests (`calendar_arbeiten`) | next or current entry of the category „Arbeiten“ only | – |

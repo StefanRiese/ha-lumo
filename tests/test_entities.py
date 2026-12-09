@@ -263,6 +263,15 @@ async def test_lesson_sensors(hass: HomeAssistant, populated: FakeLumo, setup) -
     assert next_.attributes["room"] == "A104"
 
 
+async def test_timetable_sensor(hass: HomeAssistant, populated: FakeLumo, setup) -> None:
+    entry = await setup()
+    state = _state(hass, entry, "sensor", "timetable")
+    lesson = populated.data["timetable"]["lessons"][0]
+    assert state.state == ("1" if lesson["weekday"] == dt_util.now().isoweekday() else "0")
+    assert state.attributes["current_week"] is None
+    assert state.attributes["lessons"] == [lesson]
+
+
 async def test_time_based_sensors_follow_the_clock(
     hass: HomeAssistant, populated: FakeLumo, setup, freezer
 ) -> None:

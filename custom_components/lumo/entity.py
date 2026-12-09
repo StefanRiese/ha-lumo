@@ -55,6 +55,8 @@ class LumoEntity(CoordinatorEntity[LumoCoordinator]):
             "cancelled",
             "next_orders",
             "changes",
+            "slots",
+            "lessons",
         }
     )
 
