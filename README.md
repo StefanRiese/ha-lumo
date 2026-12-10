@@ -70,7 +70,9 @@ Saving the options reloads the integration.
 
 ## Entities
 
-Entity ids contain the name of the child, e.g. `sensor.lumo_max_substitutions_today`. Areas the
+Entity ids contain the name of the child, e.g. `sensor.lumo_max_substitutions_today`. Home
+Assistant creates them from the entity names in its language: with Home Assistant in German the
+same sensor is `sensor.lumo_max_vertretungen_heute`; the examples below use the English ids. Areas the
 portal account does not have (the server reports them as disabled) get no entities.
 
 ### Per child
@@ -127,7 +129,7 @@ Nothing is fired for what was already there at startup or reload. At most 25 eve
 
 ```yaml
 automation:
-  - alias: Max: announce cancellations
+  - alias: "Max: announce cancellations"
     triggers:
       - trigger: event
         event_type: lumo_new_item
@@ -140,7 +142,7 @@ automation:
     actions:
       - action: notify.mobile_app_phone
         data:
-          title: "Entfall {{ trigger.event.data.date }}"
+          title: "Entfall {{ trigger.event.data.date.split('-') | reverse | join('.') }}"
           message: >
             {{ trigger.event.data.period }}. Stunde {{ trigger.event.data.subject }}
             entfällt ({{ trigger.event.data.className }}).
@@ -160,8 +162,9 @@ automation:
         data:
           title: "New homework (Max)"
           message: >
+            {% set d = trigger.event.data.date %}
             {{ trigger.event.data.course }}
-            {% if trigger.event.data.date %}(due {{ trigger.event.data.date }}){% endif %}:
+            {% if d %}(lesson on {{ d.split('-') | reverse | join('.') }}){% endif %}:
             {{ trigger.event.data.topic or '' }}
             {% if trigger.event.data.description %}– {{ trigger.event.data.description }}{% endif %}
 ```
@@ -190,7 +193,7 @@ automation:
 
 ```yaml
 automation:
-  - alias: Max: first lesson tomorrow
+  - alias: "Max: first lesson tomorrow"
     triggers:
       - trigger: time
         at: "20:00:00"
