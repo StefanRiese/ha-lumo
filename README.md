@@ -182,7 +182,8 @@ automation:
           title: "New grade (Max)"
           message: >
             {{ trigger.event.data.course }}: {{ trigger.event.data.name or 'Grade' }}
-            {% set d = trigger.event.data.full_date or trigger.event.data.date %}
+            {% set f = trigger.event.data.full_date %}
+            {% set d = f.split('-') | reverse | join('.') if f else trigger.event.data.date %}
             {% if d %}({{ d }}){% endif %}
             – {{ trigger.event.data.mark }}
 ```
