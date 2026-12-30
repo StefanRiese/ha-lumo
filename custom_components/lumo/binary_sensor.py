@@ -178,7 +178,7 @@ class LumoServiceSensor(LumoEntity, BinarySensorEntity):
 
 
 class LumoServerServiceSensor(LumoServerEntity[LumoStatusCoordinator], BinarySensorEntity):
-    """Connection of a server-wide service (ntfy, update server)."""
+    """Connection of a server-wide service (notifications, update server)."""
 
     _attr_device_class = BinarySensorDeviceClass.CONNECTIVITY
     _attr_entity_category = EntityCategory.DIAGNOSTIC

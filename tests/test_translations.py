@@ -61,6 +61,7 @@ def test_every_entity_translation_key_exists() -> None:
         "caseda_connection",
         "untis_connection",
         "ntfy_connection",
+        "webpush_connection",
         "updates_connection",
         "update_available",
         "calendar",

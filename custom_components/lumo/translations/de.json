@@ -136,6 +136,9 @@
       "ntfy_connection": {
         "name": "Benachrichtigungen (ntfy)"
       },
+      "webpush_connection": {
+        "name": "Benachrichtigungen"
+      },
       "updates_connection": {
         "name": "Update-Server"
       },
