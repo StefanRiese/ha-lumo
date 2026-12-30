@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [S
 
 ## [Unreleased]
 
+## [0.5.8] - 2026-12-30
+
 ### Added
 - Name for the notifications service of Lumo servers with Web Push (`webpush`, which replaces
   `ntfy`). The old ntfy entity becomes unavailable after the server update and can be deleted.
